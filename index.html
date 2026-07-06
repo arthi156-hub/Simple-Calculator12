@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculator</title>
+  <style>
+    body { font-family: system-ui, Arial; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f3f4f6; }
+    .calc { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); width: 320px; }
+    #display { width: 100%; font-size: 1.5rem; padding: 12px; box-sizing: border-box; margin-bottom: 12px; }
+    .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 14px; font-size: 1rem; border: none; border-radius: 6px; cursor: pointer; background: #e5e7eb; }
+    button.op { background: #f59e0b; color: #fff; }
+    button.eq { background: #10b981; color: #fff; grid-column: span 2; }
+    button.clear { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input id="display" placeholder="0" readonly />
+    <div class="keys">
+      <button type="button" class="clear" onclick="clearDisplay()">C</button>
+      <button type="button" onclick="appendtoDisplay('%')">%</button>
+      <button type="button" onclick="appendtoDisplay('.')">.</button>
+      <button type="button" class="op" onclick="appendtoDisplay('/')">÷</button>
+
+      <button type="button" onclick="appendtoDisplay('7')">7</button>
+      <button type="button" onclick="appendtoDisplay('8')">8</button>
+      <button type="button" onclick="appendtoDisplay('9')">9</button>
+      <button type="button" class="op" onclick="appendtoDisplay('*')">×</button>
+
+      <button type="button" onclick="appendtoDisplay('4')">4</button>
+      <button type="button" onclick="appendtoDisplay('5')">5</button>
+      <button type="button" onclick="appendtoDisplay('6')">6</button>
+      <button type="button" class="op" onclick="appendtoDisplay('-')">−</button>
+
+      <button type="button" onclick="appendtoDisplay('1')">1</button>
+      <button type="button" onclick="appendtoDisplay('2')">2</button>
+      <button type="button" onclick="appendtoDisplay('3')">3</button>
+      <button type="button" class="op" onclick="appendtoDisplay('+')">+</button>
+
+      <button type="button" onclick="appendtoDisplay('0')">0</button>
+      <button type="button" onclick="appendtoDisplay('00')">00</button>
+      <button type="button" class="eq" onclick="calculate()">=</button>
+    </div>
+  </div>
+  <script src="./index.js"></script>
+</body>
+</html>
